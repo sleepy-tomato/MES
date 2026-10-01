@@ -2,7 +2,7 @@
 _Last updated: 2026-10-01_
 
 ## Current State
-- 基线：git tag `v0-baseline-20261001`（2026-10-01 首提交，150 文件）
+- 基线：git tag `v0-baseline-20261001`（2026-10-01 首提交，150 文件）；远程 origin = GitHub 私仓（git remote -v 查看），main + tag 已推送
 - `make check`：绿（go vet + 64 个单测 + 前端构建烟测）
 - 知识库口径：2026-09-28 代码现状（见 首页.md 时效性声明）
 
