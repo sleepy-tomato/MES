@@ -34,7 +34,7 @@ wecom:
   agent_id: 0
   secret: ""
   to_user: "@all"
-  base_url: "http://119.29.243.212"
+  base_url: "http://your-prod-host"  # 生产真实地址只写在服务器配置（AGENTS.md 红线 2），此处为占位符
   callback_token: ""          # 接收消息服务器 Token（后台生成后填入）
   callback_aes_key: ""        # 接收消息服务器 EncodingAESKey
 
