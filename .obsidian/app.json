@@ -1,0 +1,17 @@
+{
+  "attachmentFolderPath": "docs/images",
+  "alwaysUpdateLinks": true,
+  "newLinkFormat": "shortest",
+  "userIgnoreFilters": [
+    "web/node_modules/",
+    "web/dist/",
+    "server/uploads/",
+    "server/logs/",
+    "_archive/",
+    "*.exe",
+    "mes-server*"
+  ],
+  "readableLineLength": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "知识库"
+}

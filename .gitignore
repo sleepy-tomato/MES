@@ -1,0 +1,26 @@
+# 依赖与构建产物
+node_modules/
+web/dist/
+web/auto-imports.d.ts
+web/components.d.ts
+*.exe
+server/mes-server
+server/mes-server-*
+
+# 运行时数据
+server/logs/
+uploads/
+backups/
+*.sql.gz
+
+# 配置中的环境差异文件（如后续拆出本地覆盖）
+*.local.yaml
+!config.local.example.yaml
+
+# 编辑器
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+
+# 本机 AI 工具权限化石层（含生产 IP，P1-M3：不入版本库，文件保留在本机）
+.claude/settings.local.json

@@ -1,0 +1,43 @@
+# MES 印花生产管理系统配置文件
+server:
+  port: 8080
+  mode: release  # debug / release / test
+  public_url: ""  # 本地开发无需配置；生产在服务器配置中单独设置
+
+db:
+  host: 127.0.0.1
+  port: 5432
+  user: postgres
+  password: postgres
+  dbname: mes
+  sslmode: disable
+  timezone: Asia/Shanghai
+
+jwt:
+  secret: 344992e1377e65312f324e8b37e82ae709db9c84e618eeafcf173a11bd7882d6
+  expire_hours: 24
+
+log:
+  level: warn  # debug / info / warn / error
+  path: ./logs
+  max_size: 100    # MB
+  max_backups: 30
+  max_age: 90      # days
+
+upload:
+  path: ./uploads
+  max_size: 50     # MB
+
+wecom:
+  enabled: false              # 企业微信完单通知（生产在 config.docker.yaml 中配置）
+  corp_id: ""
+  agent_id: 0
+  secret: ""
+  to_user: "@all"
+  base_url: "http://119.29.243.212"
+  callback_token: ""          # 接收消息服务器 Token（后台生成后填入）
+  callback_aes_key: ""        # 接收消息服务器 EncodingAESKey
+
+backup:
+  path: ./backups
+  cron: "0 3 * * *"  # 每天凌晨3点

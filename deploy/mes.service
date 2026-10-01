@@ -1,0 +1,15 @@
+[Unit]
+Description=MES 印花生产管理系统
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/mes
+ExecStart=/opt/mes/mes-server
+Restart=always
+RestartSec=5
+Environment=GIN_MODE=release
+
+[Install]
+WantedBy=multi-user.target

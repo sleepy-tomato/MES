@@ -1,0 +1,61 @@
+version: "3.8"
+
+services:
+  # PostgreSQL 数据库
+  postgres:
+    image: postgres:16-alpine
+    container_name: mes-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mes
+      TZ: Asia/Shanghai
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # 注：库表由后端 AutoMigrate + 种子账号自动初始化，无需 init.sql
+    # 生产轮换 JWT 密钥（无需重建镜像）：在下方 server 服务加
+    #   environment:
+    #     JWT_SECRET: <服务器上生成的64位随机hex>
+    #   然后 docker compose up -d（全员需重新登录）
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Go 后端
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: mes-server
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - uploads:/data/uploads
+      - backups:/data/backups
+      - ./server/logs:/var/log/mes
+    # ports:
+    #   - "8080:8080"  # 调试时可取消注释
+
+  # Nginx 前端 + 反向代理
+  nginx:
+    image: nginx:alpine
+    container_name: mes-nginx
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./web/dist:/usr/share/nginx/html:ro
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - uploads:/usr/share/nginx/html/uploads:ro
+    depends_on:
+      - server
+
+volumes:
+  pgdata:
+  uploads:
+  backups:

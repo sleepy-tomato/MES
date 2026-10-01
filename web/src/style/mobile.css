@@ -1,0 +1,287 @@
+/* ═══════════════════════════════════════════════════════
+   MES Mobile-First Styles
+   参考: Vercel / Linear / Material Design 3
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Mobile layout tokens ── */
+  --mobile-header-height: 48px;
+  --mobile-tab-bar-height: 60px;
+  --mobile-tab-bar-margin: 10px;
+  --mobile-fab-size: 52px;
+  --mobile-fab-margin: 16px;
+  --mobile-content-padding: 14px;
+  --mobile-card-gap: 12px;
+}
+
+/* ═══ Safe Area Support ═══ */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* ═══ Mobile viewport ═══ */
+html {
+  height: 100%;
+  height: 100dvh;
+  -webkit-overflow-scrolling: touch;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ═══ Touch target minimums ═══ */
+@media (max-width: 768px) {
+  .el-button {
+    min-height: 42px;
+    font-size: var(--font-size-md);
+  }
+
+  .el-input__inner,
+  .el-select .el-input__inner,
+  .el-input-number .el-input__inner {
+    min-height: 42px;
+    font-size: 15px;  /* prevent iOS zoom on focus */
+  }
+
+  .el-checkbox__inner,
+  .el-radio__inner {
+    width: 18px;
+    height: 18px;
+  }
+
+  .el-checkbox__label,
+  .el-radio__label {
+    font-size: var(--font-size-md);
+  }
+
+  /* Scrollable regions get momentum */
+  .el-table__body-wrapper,
+  .el-scrollbar__wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ═══ Mobile typography ═══ */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+
+  h1 { font-size: var(--font-size-3xl); }
+  h2 { font-size: var(--font-size-xl); }
+  h3 { font-size: var(--font-size-lg); }
+
+  .el-tag {
+    font-size: var(--font-size-xs);
+    padding: 0 8px;
+    height: 24px;
+    line-height: 24px;
+  }
+}
+
+/* ═══ Mobile dialog (bottom sheet) ═══ */
+@media (max-width: 768px) {
+  .el-dialog {
+    margin: 0 !important;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0 !important;
+    width: 100% !important;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    position: fixed !important;
+    bottom: 0 !important;
+    top: auto !important;
+    left: 0 !important;
+    overflow-y: auto;
+    /* 底部标签栏安全间距 */
+    padding-bottom: calc(var(--mobile-tab-bar-height) + var(--spacing-lg) + env(safe-area-inset-bottom, 8px)) !important;
+  }
+
+  .el-overlay-dialog {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  /* Dialog footer: full-width stacked buttons */
+  .el-dialog__footer {
+    padding: var(--spacing-md) var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .el-dialog__footer .el-button {
+    width: 100%;
+    margin-left: 0 !important;
+    min-height: 44px;
+  }
+
+  /* Dialog body: tighter padding */
+  .el-dialog__body {
+    padding: var(--spacing-lg);
+  }
+
+  /* Form items in dialogs */
+  .el-dialog .el-form-item {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .el-dialog .el-form-item__label {
+    font-size: var(--font-size-sm);
+    padding-bottom: 4px;
+  }
+}
+
+/* ═══ Mobile drawer (keep for potential secondary nav) ═══ */
+@media (max-width: 768px) {
+  .el-drawer {
+    width: 80% !important;
+    max-width: 320px;
+  }
+
+  .el-drawer__body {
+    padding: var(--spacing-md);
+  }
+}
+
+/* ═══ Responsive helpers ═══ */
+@media (max-width: 768px) {
+  .pc-only { display: none !important; }
+  .mobile-full { width: 100% !important; }
+}
+
+@media (min-width: 769px) {
+  .mobile-only { display: none !important; }
+}
+
+/* ═══ Mobile card list pattern ═══ */
+@media (max-width: 768px) {
+  .mobile-stack > * + * {
+    margin-top: var(--mobile-card-gap);
+  }
+}
+
+/* ═══ Mobile form ═══ */
+@media (max-width: 768px) {
+  .el-form-item {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .el-form-item__label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  /* Full-width selects & datepickers */
+  .el-select,
+  .el-date-picker,
+  .el-cascader {
+    width: 100%;
+  }
+
+  /* Number inputs: wider touch target */
+  .el-input-number {
+    width: 100%;
+  }
+
+  .el-input-number .el-input-number__increase,
+  .el-input-number .el-input-number__decrease {
+    width: 36px;
+  }
+}
+
+/* ═══ Mobile table/card tap feedback ═══ */
+@media (max-width: 768px) {
+  .tap-active:active {
+    transform: scale(0.97);
+    transition: transform 0.1s ease;
+    background: var(--color-bg-hover);
+  }
+}
+
+/* ═══ Mobile upload ═══ */
+@media (max-width: 768px) {
+  .el-upload {
+    width: 100%;
+  }
+
+  .el-upload .el-button {
+    width: 100%;
+  }
+
+  .el-upload-dragger {
+    width: 100%;
+    padding: var(--spacing-xl);
+  }
+}
+
+/* ═══ Mobile description list ═══ */
+@media (max-width: 768px) {
+  .el-descriptions__body .el-descriptions__table {
+    display: block;
+  }
+
+  .el-descriptions__body .el-descriptions__row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .el-descriptions__body .el-descriptions__cell {
+    padding: 8px 10px;
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* ═══ FAB entrance animation ═══ */
+@keyframes fab-enter {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fab-enter {
+  animation: fab-enter 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ═══ Pull-to-refresh indicator ═══ */
+@keyframes ptr-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.ptr-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: ptr-spin 0.6s linear infinite;
+}
+
+/* ═══ Bottom safe area spacer (for tab bar) ═══ */
+.safe-bottom {
+  padding-bottom: calc(var(--mobile-tab-bar-height) + var(--spacing-2xl) + env(safe-area-inset-bottom, 8px));
+}
+
+/* ═══ Mobile empty state ═══ */
+@media (max-width: 768px) {
+  .empty-state-mobile {
+    padding: var(--spacing-4xl) var(--spacing-xl);
+  }
+}
+
+/* ═══ Print ═══ */
+@media print {
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

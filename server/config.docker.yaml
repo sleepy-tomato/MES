@@ -1,0 +1,33 @@
+# MES Docker 环境配置
+server:
+  port: 8080
+  mode: release
+  public_url: "https://your-domain.com"
+
+db:
+  host: postgres
+  port: 5432
+  user: postgres
+  password: postgres
+  dbname: mes
+  sslmode: disable
+  timezone: Asia/Shanghai
+
+jwt:
+  secret: 5c8d419edce9f7fd9b8f571fb0a0f283e03b0b9f04f446cf979722f3d4c404f9
+  expire_hours: 24
+
+log:
+  level: info
+  path: /var/log/mes
+  max_size: 100
+  max_backups: 30
+  max_age: 90
+
+upload:
+  path: /data/uploads
+  max_size: 50
+
+backup:
+  path: /data/backups
+  cron: "0 3 * * *"
