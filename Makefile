@@ -1,4 +1,15 @@
-.PHONY: dev build test docker-up docker-down deploy
+.PHONY: dev build test docker-up docker-down deploy check check-web
+
+# 一键验证（clock-in/out 与每次改动后必跑）
+check: check-server check-web
+	@echo "==== CHECK PASSED ===="
+
+check-server:
+	cd server && go vet ./...
+	cd server && go test ./...
+
+check-web:
+	cd web && npm run build
 
 # 本地开发
 dev-server:
