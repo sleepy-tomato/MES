@@ -35,11 +35,12 @@ func InitServer() *gin.Engine {
 	// 静态文件服务（上传文件访问）
 	r.Static("/uploads", global.CONFIG.Upload.Path)
 
-	// 健康检查
+	// 健康检查（部署后 curl /health 核对 version，确认线上=目标版本）
 	r.GET("/health", func(c *gin.Context) {
 		c.JSON(200, gin.H{
-			"status": "ok",
-			"time":   time.Now().Format(time.RFC3339),
+			"status":  "ok",
+			"version": global.Version,
+			"time":    time.Now().Format(time.RFC3339),
 		})
 	})
 

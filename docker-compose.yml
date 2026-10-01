@@ -29,6 +29,9 @@ services:
     build:
       context: ./server
       dockerfile: Dockerfile
+      args:
+        # Makefile docker-rebuild 会以 git describe 注入；手动 compose build 时默认 dev
+        VERSION: ${VERSION:-dev}
     container_name: mes-server
     restart: always
     depends_on:

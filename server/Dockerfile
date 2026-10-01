@@ -10,7 +10,9 @@ COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
-RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o mes-server .
+# 版本号由 compose build args 传入（Makefile 里取 git describe）
+ARG VERSION=dev
+RUN CGO_ENABLED=0 go build -ldflags="-s -w -X mes-server/global.Version=${VERSION}" -o mes-server .
 
 # 第二阶段：最小运行镜像
 FROM alpine:3.21
