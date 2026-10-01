@@ -1,3 +1,6 @@
+# Windows(mingw32-make) 下 cmd.exe 跑 npm 会在退出时触发 libuv 断言崩溃，统一用 bash
+SHELL := bash
+
 .PHONY: dev build test docker-up docker-down deploy check check-web
 
 # 一键验证（clock-in/out 与每次改动后必跑）
