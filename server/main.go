@@ -7,7 +7,6 @@ import (
 	"mes-server/router"
 	"path/filepath"
 	"runtime"
-	"syscall"
 
 	"github.com/gin-gonic/gin"
 )
@@ -15,7 +14,7 @@ import (
 func main() {
 	// 0. 确保文件权限不受 umask 影响（仅 Unix/Linux，Docker 容器默认 umask=027 会导致 nginx 403）
 	if runtime.GOOS != "windows" {
-		syscall.Umask(0)
+		setUmask0()
 	}
 	// 1. 读取配置
 	core.InitViper()
